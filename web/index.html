@@ -1001,6 +1001,7 @@
   function hasPerm(p) {
     if (!me) return false;
     if (me.role === 'OWNER') return true;
+    if (me.role === 'WORKER' && (!me.permissions || me.permissions === '')) return true;
     return me.permissions && me.permissions.split(',').map(x => x.trim()).includes(p);
   }
 

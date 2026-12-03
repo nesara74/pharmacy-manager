@@ -249,7 +249,8 @@ public class PharmacyServer {
                 + ",\"name\":" + Json.str(a.name)
                 + ",\"phone\":" + Json.str(a.phone)
                 + ",\"email\":" + Json.str(a.email)
-                + ",\"role\":" + Json.str(a.role) + "}";
+                + ",\"role\":" + Json.str(a.role)
+                + ",\"permissions\":" + Json.str(a.permissions == null || a.permissions.isBlank() ? "billing,inventory" : a.permissions) + "}";
     }
 
     static String token(HttpExchange ex) {
