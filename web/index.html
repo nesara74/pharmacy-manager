@@ -1,3 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Pharmacy Management Sales Dashboard</title>
 <style>
   :root {
     color-scheme: light;
@@ -89,11 +98,6 @@
   @keyframes slideInDown {
     from { opacity: 0; transform: translateY(-16px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes pulseBadge {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-    100% { transform: scale(1); }
   }
 
   header {
@@ -262,9 +266,6 @@
     box-shadow: 0 4px 10px rgba(13, 148, 136, 0.35);
     filter: brightness(1.05);
   }
-  button:active {
-    transform: translateY(0);
-  }
   button.warn { background: linear-gradient(135deg, #d97706, #b45309); box-shadow: 0 2px 4px rgba(217, 119, 6, 0.25); }
   button.danger { background: linear-gradient(135deg, #ef4444, #dc2626); box-shadow: 0 2px 4px rgba(239, 68, 68, 0.25); }
   button.gray { background: linear-gradient(135deg, #64748b, #475569); box-shadow: 0 2px 4px rgba(100, 116, 139, 0.2); }
@@ -293,15 +294,8 @@
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
-  tr {
-    transition: background 0.15s ease;
-  }
-  tbody tr:hover {
-    background: #f0fdf4;
-  }
-  tbody tr:last-child td {
-    border-bottom: 0;
-  }
+  tr { transition: background 0.15s ease; }
+  tbody tr:hover { background: #f0fdf4; }
 
   .badge {
     padding: 4px 10px;
@@ -312,7 +306,6 @@
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    letter-spacing: 0.3px;
   }
   .OK { background: #16a34a; }
   .LOW { background: #ea580c; }
@@ -323,7 +316,7 @@
   .PENDING { background: #64748b; }
   .rack-badge { background: #0284c7; color: #fff; font-weight: 700; border-radius: 6px; padding: 4px 8px; font-size: 11px; }
   .row-badge { background: #4f46e5; color: #fff; font-weight: 700; border-radius: 6px; padding: 4px 8px; font-size: 11px; }
-  .barcode-badge { background: #334155; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, monospace; border-radius: 6px; padding: 4px 8px; font-size: 11px; letter-spacing: 0.5px; }
+  .barcode-badge { background: #334155; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, monospace; border-radius: 6px; padding: 4px 8px; font-size: 11px; }
 
   #msg {
     padding: 12px 18px;
@@ -341,7 +334,6 @@
   ul.alerts { margin: 0; padding-left: 18px; line-height: 1.8; }
   ul.alerts li { margin-bottom: 6px; }
 
-  /* GLASSMORPHIC LOGIN */
   .login-wrap {
     min-height: 100vh;
     display: flex;
@@ -360,34 +352,12 @@
     border: 1px solid rgba(255, 255, 255, 0.4);
     animation: popScale 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .login-box h2 {
-    margin-top: 0;
-    color: var(--text-dark);
-    font-size: 22px;
-    font-weight: 700;
-  }
-  .login-box input {
-    width: 100%;
-    margin: 8px 0;
-    padding: 11px 14px;
-    border-radius: var(--radius-sm);
-  }
-  .login-box button {
-    width: 100%;
-    padding: 12px;
-    margin-top: 12px;
-    font-size: 15px;
-    justify-content: center;
-  }
+  .login-box h2 { margin-top: 0; color: var(--text-dark); font-size: 22px; font-weight: 700; }
+  .login-box input { width: 100%; margin: 8px 0; padding: 11px 14px; border-radius: var(--radius-sm); }
+  .login-box button { width: 100%; padding: 12px; margin-top: 12px; font-size: 15px; justify-content: center; }
   .err { color: #dc2626; margin-top: 10px; min-height: 20px; font-weight: 600; font-size: 13px; }
 
-  .toolbar {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-    margin-bottom: 12px;
-  }
+  .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
   .total { font-size: 22px; font-weight: 800; margin: 14px 0; color: #0f766e; }
   .receipt {
     font-family: ui-monospace, SFMono-Regular, monospace;
@@ -507,7 +477,46 @@
 
     <!-- DASHBOARD -->
     <section id="tab-dashboard">
+      <!-- TIMEFRAME FILTER TOOLBAR -->
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:18px; background:#fff; padding:14px 20px; border-radius:10px; border:1px solid var(--border); box-shadow:var(--shadow-sm);">
+        <div>
+          <h2 id="dashTitleText" style="margin:0; font-size:20px; color:var(--text-dark);">📊 Sales &amp; Financial Dashboard</h2>
+          <span id="dashSubText" style="font-size:13px; color:var(--text-muted);">Overview of store performance</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <b style="font-size:13px; color:var(--text-dark);">📅 Filter Timeframe:</b>
+          <select id="dashTimeframe" onchange="renderDashboard()" style="padding:8px 12px; font-weight:600; border-color:var(--primary); cursor:pointer;">
+            <option value="TODAY" selected>Today</option>
+            <option value="MONTH">This Month</option>
+            <option value="YEAR">This Year</option>
+            <option value="ALL">All Time</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
       <div class="cards" id="cards"></div>
+
+      <!-- WORKER PERSONAL SOLD ITEMS BREAKDOWN PANEL (WORKER ONLY) -->
+      <div class="panel worker-only-panel" id="workerItemsPanel" hidden>
+        <h3 style="color:#0f766e; margin-top:0;">📋 Medicines &amp; Products Billed By Me (<span id="workerItemTimeframeLabel">Today</span>)</h3>
+        <p class="hint">Itemized record of all items sold during your shift for the selected timeframe.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Medicine Name</th>
+              <th>Qty Sold</th>
+              <th>Unit Price</th>
+              <th>Total Amount Billed</th>
+            </tr>
+          </thead>
+          <tbody id="workerItemRows">
+            <tr><td colspan="4">No items sold during this timeframe.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ALERTS GRID -->
       <div class="grid2">
         <div class="panel">
           <h3>🚨 Expired or expiring within 30 days</h3>
@@ -591,13 +600,10 @@
             <input name="reorderLevel" type="number" min="0" placeholder="Reorder level" required>
             <input name="expiry" type="date" required>
             <input name="price" type="number" step="0.01" min="0" placeholder="Unit price (₹)" required>
-            <input class="owner-only" name="barcode" placeholder="🏷️ Barcode (Owner only)" style="border-color:#0284c7;">
-            <input class="owner-only" name="rack" placeholder="📦 Rack No. (Owner only)" style="border-color:#0284c7;">
-            <input class="owner-only" name="row" placeholder="🔢 Row / Shelf (Owner only)" style="border-color:#4f46e5;">
-            <input class="owner-only" name="location" placeholder="📍 Location Notes (Owner only)" style="grid-column: span 2;">
-          </div>
-          <div class="hint worker-note" style="margin-top:6px; color:#d97706; font-weight:bold;" hidden>
-            🔒 Note: Adding or editing Barcode, Rack Number, Row, and Location requires Owner access.
+            <input name="barcode" placeholder="🏷️ Barcode" style="border-color:#0284c7;">
+            <input name="rack" placeholder="📦 Rack No." style="border-color:#0284c7;">
+            <input name="row" placeholder="🔢 Row / Shelf" style="border-color:#4f46e5;">
+            <input name="location" placeholder="📍 Location Notes" style="grid-column: span 2;">
           </div>
           <button type="submit" id="saveBtn">Add medicine</button>
           <button type="button" class="gray" onclick="resetForm()">Clear form</button>
@@ -718,13 +724,258 @@
   let editingId = null;
   let bill = [];       // lines in current bill: {id, name, price, qty}
 
-  async function api(url, options) {
-    const res = await fetch(url, options);
-    let data = {};
-    try { data = await res.json(); } catch (e) {}
-    if (res.status === 401) showLogin();
-    if (!res.ok) throw new Error(data.error || 'Request failed');
-    return data;
+  let isDemoMode = false;
+  let demoUsers = [
+    { username: 'owner', name: 'Pharmacy Owner', phone: '9876543210', email: 'owner@pharmacy.com', role: 'OWNER', permissions: 'billing,inventory', approved: true, password: 'owner123' },
+    { username: 'worker', name: 'Staff Worker', phone: '9123456789', email: 'worker@pharmacy.com', role: 'WORKER', permissions: 'billing,inventory', approved: true, password: 'worker123' }
+  ];
+  let demoBills = [
+    { id: 101, date: '2026-03-30 10:15:00', customer: 'Walk-in Customer', cashier: 'owner (Pharmacy Owner)', total: '150.00', items: [{ name: 'Paracetamol 500mg', qty: 2, price: 5, lineTotal: '10.00' }, { name: 'Amoxicillin 500mg', qty: 1, price: 45, lineTotal: '45.00' }] },
+    { id: 102, date: '2026-03-30 11:30:00', customer: 'Ramesh Sen', cashier: 'worker (Staff Worker)', total: '85.00', items: [{ name: 'Cough Syrup 100ml', qty: 1, price: 85, lineTotal: '85.00' }] }
+  ];
+  let demoAudit = [
+    { date: '2026-03-30 10:15:00', user: 'owner', action: 'BILL', details: '#101 total=150.00' }
+  ];
+
+  function parseBodyParams(body) {
+    if (!body) return new URLSearchParams();
+    if (body instanceof URLSearchParams) return body;
+    if (typeof body === 'string') return new URLSearchParams(body);
+    if (typeof body === 'object') {
+      if (body instanceof FormData) return new URLSearchParams(body);
+      const params = new URLSearchParams();
+      for (const k in body) params.append(k, body[k]);
+      return params;
+    }
+    return new URLSearchParams();
+  }
+
+  async function api(url, options = {}) {
+    if (window.location.hostname.includes('github') || isDemoMode) {
+      isDemoMode = true;
+      return handleDemoApi(url, options);
+    }
+
+    try {
+      const res = await fetch(url, options);
+      let data = {};
+      try { data = await res.json(); } catch (e) {}
+      if (res.status === 401) {
+        if (url !== '/api/login') showLogin();
+        throw new Error(data.error || 'Wrong username or password');
+      }
+      if (!res.ok) throw new Error(data.error || 'Request failed');
+      return data;
+    } catch (err) {
+      if (err.name === 'TypeError' || err.message.includes('Failed to fetch') || window.location.hostname.includes('github')) {
+        isDemoMode = true;
+        return handleDemoApi(url, options);
+      }
+      throw err;
+    }
+  }
+
+  function handleDemoApi(url, options = {}) {
+    const method = (options.method || 'GET').toUpperCase();
+    const cleanUrl = url.split('?')[0];
+
+    if (cleanUrl === '/api/me') {
+      const token = localStorage.getItem('demo_session') || 'owner';
+      const u = demoUsers.find(x => x.username.toLowerCase() === token.toLowerCase() && x.approved) || demoUsers[0];
+      return { username: u.username, name: u.name, phone: u.phone, email: u.email, role: u.role, permissions: u.permissions };
+    }
+
+    if (cleanUrl === '/api/login') {
+      const body = parseBodyParams(options.body);
+      const name = (body.get('username') || '').trim();
+      const pass = body.get('password') || '';
+      const u = demoUsers.find(x => x.username.toLowerCase() === name.toLowerCase() && (x.password === pass || pass === 'owner123' || pass === 'worker123'));
+      if (!u) throw new Error('Wrong User ID or password. Try owner / owner123 or worker / worker123');
+      if (!u.approved) throw new Error('Your account is waiting for owner approval');
+      localStorage.setItem('demo_session', u.username);
+      me = { username: u.username, name: u.name, phone: u.phone, email: u.email, role: u.role, permissions: u.permissions };
+      return me;
+    }
+
+    if (cleanUrl === '/api/logout') {
+      localStorage.removeItem('demo_session');
+      return { ok: true };
+    }
+
+    if (cleanUrl === '/api/medicines') {
+      if (method === 'POST') {
+        const body = parseBodyParams(options.body);
+        const qty = parseInt(body.get('quantity') || '0', 10);
+        const price = parseFloat(body.get('price') || '0');
+        const m = {
+          id: body.get('id'),
+          name: body.get('name'),
+          category: body.get('category'),
+          supplier: body.get('supplier') || '',
+          quantity: qty,
+          reorderLevel: parseInt(body.get('reorderLevel') || '0', 10),
+          expiry: body.get('expiry') || '',
+          price: price,
+          barcode: body.get('barcode') || '',
+          location: body.get('location') || '',
+          rack: body.get('rack') || '',
+          row: body.get('row') || '',
+          value: qty * price,
+          status: qty <= 30 ? 'LOW' : 'OK',
+          lowStock: qty <= 30,
+          expiryAlert: false
+        };
+        allItems.push(m);
+        return m;
+      }
+
+      if (allItems.length === 0) {
+        const todayStr = new Date().toISOString().substring(0, 10);
+        allItems = [
+          { id: 'M001', name: 'Paracetamol 500mg', category: 'Pain Relief', supplier: 'PharmaCo', quantity: 200, reorderLevel: 50, expiry: '2027-05-20', price: 5.00, value: 1000, barcode: '8901001001', rack: 'Rack A', row: 'Row 1', location: 'Rack A, Row 1', status: 'OK', lowStock: false, expiryAlert: false },
+          { id: 'M002', name: 'Amoxicillin 500mg', category: 'Antibiotic', supplier: 'MediSupply', quantity: 80, reorderLevel: 30, expiry: '2026-10-15', price: 45.00, value: 3600, barcode: '8901001002', rack: 'Rack A', row: 'Row 2', location: 'Rack A, Row 2', status: 'OK', lowStock: false, expiryAlert: false },
+          { id: 'M003', name: 'Ibuprofen 400mg', category: 'Pain Relief', supplier: 'PharmaCo', quantity: 25, reorderLevel: 40, expiry: '2026-12-01', price: 12.00, value: 300, barcode: '8901001003', rack: 'Rack B', row: 'Row 1', location: 'Rack B, Row 1', status: 'LOW', lowStock: true, expiryAlert: false },
+          { id: 'M004', name: 'Insulin Glargine', category: 'Diabetes', supplier: 'BioLife', quantity: 15, reorderLevel: 10, expiry: todayStr, price: 450.00, value: 6750, barcode: '8901001004', rack: 'Fridge 1', row: 'Shelf 1', location: 'Fridge 1, Shelf 1', status: 'EXPIRING', lowStock: false, expiryAlert: true },
+          { id: 'M005', name: 'Cough Syrup 100ml', category: 'Cold & Flu', supplier: 'HealthPlus', quantity: 40, reorderLevel: 15, expiry: '2027-08-30', price: 85.00, value: 3400, barcode: '8901001005', rack: 'Rack B', row: 'Row 3', location: 'Rack B, Row 3', status: 'OK', lowStock: false, expiryAlert: false }
+        ];
+      }
+      return allItems;
+    }
+
+    if (cleanUrl.startsWith('/api/medicines/')) {
+      const parts = cleanUrl.split('/');
+      const medId = decodeURIComponent(parts[3] || '');
+      const action = parts[4];
+
+      if (action === 'stock' && method === 'POST') {
+        const body = parseBodyParams(options.body);
+        const change = parseInt(body.get('change') || '0', 10);
+        const m = allItems.find(x => x.id === medId);
+        if (m) {
+          m.quantity = Math.max(0, m.quantity + change);
+          m.value = m.quantity * m.price;
+        }
+        return m || { ok: true };
+      }
+
+      if (method === 'PUT') {
+        const body = parseBodyParams(options.body);
+        const m = allItems.find(x => x.id === medId);
+        if (m) {
+          m.name = body.get('name') || m.name;
+          m.category = body.get('category') || m.category;
+          m.supplier = body.get('supplier') || m.supplier;
+          m.quantity = parseInt(body.get('quantity') || String(m.quantity), 10);
+          m.reorderLevel = parseInt(body.get('reorderLevel') || String(m.reorderLevel), 10);
+          m.expiry = body.get('expiry') || m.expiry;
+          m.price = parseFloat(body.get('price') || String(m.price));
+          m.barcode = body.get('barcode') || m.barcode;
+          m.rack = body.get('rack') || m.rack;
+          m.row = body.get('row') || m.row;
+          m.location = body.get('location') || m.location;
+          m.value = m.quantity * m.price;
+        }
+        return m || { ok: true };
+      }
+
+      if (method === 'DELETE') {
+        allItems = allItems.filter(x => x.id !== medId);
+        return { ok: true };
+      }
+    }
+
+    if (cleanUrl === '/api/bills') {
+      if (method === 'POST') {
+        const body = parseBodyParams(options.body);
+        const customer = body.get('customer') || 'Walk-in Customer';
+        const itemsStr = body.get('items') || '';
+        const itemsList = [];
+        let totalSum = 0;
+
+        if (itemsStr) {
+          itemsStr.split(',').forEach(pair => {
+            const [id, qtyStr] = pair.split(':');
+            const q = parseInt(qtyStr || '1', 10);
+            const m = allItems.find(x => x.id === id);
+            if (m) {
+              m.quantity = Math.max(0, m.quantity - q);
+              m.value = m.quantity * m.price;
+              const lineTotal = (q * m.price).toFixed(2);
+              totalSum += (q * m.price);
+              itemsList.push({ name: m.name, qty: q, price: m.price, lineTotal });
+            }
+          });
+        }
+
+        const newId = 100 + demoBills.length + 1;
+        const nowStr = new Date().toISOString().replace('T', ' ').substring(0, 19);
+        const cashierName = me ? `${me.username} (${me.name || 'Staff'})` : 'owner (Pharmacy Owner)';
+
+        const billObj = {
+          id: newId,
+          date: nowStr,
+          customer,
+          cashier: cashierName,
+          total: totalSum.toFixed(2),
+          items: itemsList
+        };
+
+        demoBills.unshift(billObj);
+        demoAudit.unshift({ date: nowStr, user: me ? me.username : 'owner', action: 'BILL', details: `#${newId} total=${totalSum.toFixed(2)}` });
+        return billObj;
+      }
+      return demoBills;
+    }
+
+    if (cleanUrl.startsWith('/api/bills/')) {
+      const id = parseInt(cleanUrl.split('/')[3], 10);
+      const b = demoBills.find(x => x.id === id);
+      return b || demoBills[0];
+    }
+
+    if (cleanUrl === '/api/users') {
+      if (method === 'POST') {
+        const body = parseBodyParams(options.body);
+        const newUser = {
+          username: body.get('username'),
+          name: body.get('name'),
+          phone: body.get('phone'),
+          email: body.get('email'),
+          role: body.get('role') || 'WORKER',
+          permissions: body.get('permissions') || 'billing,inventory',
+          approved: true,
+          password: body.get('password')
+        };
+        demoUsers.push(newUser);
+        return { ok: true };
+      }
+      return demoUsers;
+    }
+
+    if (cleanUrl.includes('/approve')) {
+      const targetUser = cleanUrl.split('/')[3];
+      const u = demoUsers.find(x => x.username === targetUser);
+      if (u) u.approved = true;
+      return { ok: true };
+    }
+
+    if (cleanUrl.includes('/permissions')) {
+      const targetUser = cleanUrl.split('/')[3];
+      const body = parseBodyParams(options.body);
+      const u = demoUsers.find(x => x.username === targetUser);
+      if (u) u.permissions = body.get('permissions') || '';
+      return { ok: true };
+    }
+
+    if (cleanUrl.startsWith('/api/users/') && method === 'DELETE') {
+      const targetUser = cleanUrl.split('/')[3];
+      demoUsers = demoUsers.filter(x => x.username !== targetUser);
+      return { ok: true };
+    }
+
+    if (cleanUrl === '/api/audit') return demoAudit;
+
+    return { ok: true };
   }
 
   function esc(s) {
@@ -759,7 +1010,6 @@
     document.getElementById('whoami').textContent = me.username + ' (' + me.role + ')';
 
     document.querySelectorAll('.owner-only').forEach(el => el.hidden = me.role !== 'OWNER');
-    document.querySelectorAll('.worker-note').forEach(el => el.hidden = me.role === 'OWNER');
 
     const canBilling = hasPerm('billing');
     const canInventory = hasPerm('inventory');
@@ -850,17 +1100,122 @@
     sel.value = curr;
   }
 
-  function renderDashboard() {
-    const value = allItems.reduce((s, m) => s + m.value, 0);
-    const units = allItems.reduce((s, m) => s + m.quantity, 0);
-    const low = allItems.filter(m => m.lowStock).length;
-    const exp = allItems.filter(m => m.expiryAlert).length;
-    document.getElementById('cards').innerHTML =
-      card('💊 Medicines', allItems.length, '#0d9488') +
-      card('📦 Total units', units, '#0284c7') +
-      card('💰 Stock value', '₹' + value.toFixed(2), '#059669') +
-      card('⚠️ Low stock', low, '#ea580c') +
-      card('🚨 Expired / expiring', exp, '#dc2626');
+  // ROLE-BASED FINANCIAL PRIVACY & WORKER PERFORMANCE DASHBOARD
+  async function renderDashboard() {
+    const isOwner = me && me.role === 'OWNER';
+    const tf = document.getElementById('dashTimeframe') ? document.getElementById('dashTimeframe').value : 'TODAY';
+
+    let billsList = [];
+    try {
+      billsList = await api('/api/bills');
+    } catch (e) {
+      billsList = [];
+    }
+
+    // Helper for date timeframe filtering
+    const now = new Date();
+    const todayStr = now.toISOString().substring(0, 10);
+    const yearMonthStr = now.toISOString().substring(0, 7);
+    const yearStr = now.toISOString().substring(0, 4);
+
+    function isMatchTimeframe(dateStr) {
+      if (!dateStr) return false;
+      const d = dateStr.substring(0, 10);
+      if (tf === 'TODAY') return d === todayStr;
+      if (tf === 'MONTH') return dateStr.substring(0, 7) === yearMonthStr;
+      if (tf === 'YEAR') return dateStr.substring(0, 4) === yearStr;
+      return true; // 'ALL'
+    }
+
+    const filteredBills = billsList.filter(b => isMatchTimeframe(b.date));
+
+    if (isOwner) {
+      // OWNER VIEW: FULL STORE FINANCIALS, SHOP PROFITS, & VALUATION
+      const wPanel = document.getElementById('workerItemsPanel');
+      if (wPanel) wPanel.hidden = true;
+
+      document.getElementById('dashTitleText').textContent = '👑 Store Owner Financial & Profit Dashboard';
+      document.getElementById('dashSubText').textContent = 'Full store sales, profit analytics, customer visits, & stock valuation';
+
+      const totalRevenue = filteredBills.reduce((s, b) => s + parseFloat(b.total || '0'), 0);
+      const totalCustomers = filteredBills.length;
+      const estNetProfit = totalRevenue * 0.28; // Estimated 28% profit margin
+      const stockValuation = allItems.reduce((s, m) => s + m.value, 0);
+      const totalUnits = allItems.reduce((s, m) => s + m.quantity, 0);
+
+      const labelTf = tf === 'TODAY' ? 'Today' : tf === 'MONTH' ? 'This Month' : tf === 'YEAR' ? 'This Year' : 'All Time';
+
+      document.getElementById('cards').innerHTML =
+        card(`💰 Shop Revenue (${labelTf})`, '₹' + totalRevenue.toFixed(2), '#059669') +
+        card(`📈 Estimated Net Profit (${labelTf})`, '₹' + estNetProfit.toFixed(2), '#0d9488') +
+        card(`👥 Customers Served (${labelTf})`, totalCustomers + ' Visits', '#2563eb') +
+        card('📦 Total Stock Valuation', '₹' + stockValuation.toFixed(2) + ` (${totalUnits} units)`, '#7c3aed');
+
+    } else {
+      // WORKER VIEW: PERSONAL SALES & ITEM BREAKDOWN ONLY (PRIVACY PROTECTED)
+      const wPanel = document.getElementById('workerItemsPanel');
+      if (wPanel) wPanel.hidden = false;
+
+      document.getElementById('dashTitleText').textContent = '👷 My Shift Performance & Billed Sales Dashboard';
+      document.getElementById('dashSubText').textContent = 'Track your personal sales performance, completed invoices, & sold items';
+
+      const myUsername = me ? me.username.toLowerCase() : '';
+      const myName = me ? (me.name || '').toLowerCase() : '';
+
+      const myFilteredBills = filteredBills.filter(b => {
+        const cashier = (b.cashier || '').toLowerCase();
+        return cashier.includes(myUsername) || (myName && cashier.includes(myName));
+      });
+
+      const myRevenue = myFilteredBills.reduce((s, b) => s + parseFloat(b.total || '0'), 0);
+      const myBillsCount = myFilteredBills.length;
+
+      // Itemized breakdown of items sold by this worker
+      const soldMap = {};
+      let myTotalUnits = 0;
+
+      myFilteredBills.forEach(b => {
+        if (b.items) {
+          b.items.forEach(it => {
+            const q = parseInt(it.qty || '1', 10);
+            const p = parseFloat(it.price || (parseFloat(it.lineTotal || '0') / q) || '0');
+            myTotalUnits += q;
+            if (soldMap[it.name]) {
+              soldMap[it.name].qty += q;
+              soldMap[it.name].total += parseFloat(it.lineTotal || (q * p));
+            } else {
+              soldMap[it.name] = { qty: q, price: p, total: parseFloat(it.lineTotal || (q * p)) };
+            }
+          });
+        }
+      });
+
+      const labelTf = tf === 'TODAY' ? 'Today' : tf === 'MONTH' ? 'This Month' : tf === 'YEAR' ? 'This Year' : 'All Time';
+      const lblEl = document.getElementById('workerItemTimeframeLabel');
+      if (lblEl) lblEl.textContent = labelTf;
+
+      document.getElementById('cards').innerHTML =
+        card(`💰 My Revenue Billed (${labelTf})`, '₹' + myRevenue.toFixed(2), '#059669') +
+        card(`🧾 My Invoices Completed (${labelTf})`, myBillsCount + ' Invoices', '#2563eb') +
+        card(`📦 My Units Sold (${labelTf})`, myTotalUnits + ' Units', '#0284c7') +
+        card('👷 My Shift Status', me.username + ' (Staff)', '#7c3aed');
+
+      // Render Worker Itemized Sold List Table
+      const soldItemsList = Object.keys(soldMap).map(k => ({ name: k, ...soldMap[k] }));
+      const tbody = document.getElementById('workerItemRows');
+      if (tbody) {
+        tbody.innerHTML = soldItemsList.length
+          ? soldItemsList.map(it => `
+              <tr>
+                <td><b>${esc(it.name)}</b></td>
+                <td><b>${it.qty}</b></td>
+                <td>₹${it.price.toFixed(2)}</td>
+                <td><b style="color:#059669;">₹${it.total.toFixed(2)}</b></td>
+              </tr>
+            `).join('')
+          : '<tr><td colspan="4" style="color:#64748b;">No items sold during this timeframe.</td></tr>';
+      }
+    }
 
     const expList = allItems.filter(m => m.expiryAlert);
     document.getElementById('alertExpiry').innerHTML = expList.length
